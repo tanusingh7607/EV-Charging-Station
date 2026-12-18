@@ -1,116 +1,115 @@
 # EV Charging Operations & Network Intelligence
 
-An end-to-end data analytics project focused on evaluating EV charging station operations, network performance, utilization patterns, pricing, and location-based factors using SQL, Python, and Power BI.
+**An End-to-End Data Analytics Project | SQL Server • Python • Power BI**
 
-## Project Overview
+An end-to-end analytics project focused on understanding EV charging infrastructure, station utilization, network performance, operational efficiency, pricing patterns, and location-based factors.
 
-This project analyzes EV charging station data to understand operational efficiency, charging infrastructure availability, network performance, and utilization patterns.
-
-The objective is to transform raw operational data into meaningful business insights that can support data-driven decisions related to station performance, infrastructure planning, and operational monitoring.
-
-## Business Objectives
-
-- Evaluate charging station utilization and operational performance.
-- Compare performance across charging networks.
-- Analyze station availability and out-of-service ports.
-- Identify utilization patterns across hours, days, and months.
-- Examine pricing patterns across different pricing types.
-- Understand the relationship between external factors and station utilization.
-- Identify stations requiring operational attention.
-
-## Tools & Technologies
-
-| Tool | Purpose |
-|---|---|
-| SQL Server | Data validation, querying, and business analysis |
-| Python | Data cleaning, preprocessing, and exploratory data analysis |
-| Pandas & NumPy | Data manipulation and analysis |
-| Matplotlib & Seaborn | Exploratory data visualization |
-| Power BI | Interactive dashboards and KPI reporting |
-
-## Project Workflow
-
-1. **Data Cleaning & Validation** – Examining data quality, missing values, duplicates, and consistency.
-2. **SQL Analysis** – Performing exploratory, station, network, time, location, and pricing analysis.
-3. **Python EDA** – Exploring distributions, patterns, relationships, and station-level performance.
-4. **Power BI Development** – Building interactive dashboards to communicate operational and business insights.
-
-## SQL Analysis
-
-The SQL analysis covers:
-
-- Exploratory Analysis
-- Station Analysis
-- Network Analysis
-- Time-Based Analysis
-- Location Analysis
-- Pricing Analysis
-- Data Cleaning & Validation
-
-SQL concepts used include JOINs, CTEs, subqueries, aggregations, CASE statements, window functions, ranking, and date-based analysis.
-
-## Python Analysis
-
-Python is used for:
-
-- Data cleaning and validation
-- Exploratory data analysis
-- Station-level performance analysis
-- Utilization distribution analysis
-- External factor comparisons
-- Station segmentation
-- Data visualization
-
-## Power BI Dashboards
-
-The Power BI report is organized into six analytical areas:
-
-1. **Executive Overview** – Overall network and operational performance.
-2. **Network Performance** – Comparison of charging networks by utilization, availability, and waiting time.
-3. **Station Operations** – Station-level performance and operational priority analysis.
-4. **Demand & Time Analysis** – Utilization patterns across hours, days, and time periods.
-5. **Location & External Factors** – City, location type, weather, traffic, and event-related analysis.
-6. **Pricing & Operations** – Pricing patterns and their relationship with operational metrics.
-
-## Key Metrics
-
-- Total Charging Stations
-- Total Charging Ports
-- Average Utilization Rate
-- Port Availability Percentage
-- Out-of-Service Percentage
-- Estimated Average Waiting Time
-- Average Session Duration
-- Network-wise Performance
-- Station Operational Priority
-
-## Dataset
-
-The dataset contains EV charging station observations with information about:
-
-- Station and network details
-- Geographic location
-- Charger type and power output
-- Total, available, occupied, and out-of-service ports
-- Utilization and estimated waiting time
-- Session duration and recorded pricing
-- Weather, traffic, and local event conditions
-- Date and time attributes
-
-## Analytical Considerations
-
-- Repeated station observations are considered when interpreting operational metrics.
-- Port capacity and availability calculations account for repeated station snapshots.
-- Estimated waiting time is treated as an estimate, not actual customer waiting time.
-- Pricing analysis uses the recorded price field; its unit should not be assumed without confirmation.
-- External factor comparisons are descriptive and do not establish causation.
-- The dataset does not provide actual energy consumption or realized revenue.
-
-## Project Goal
-
-To demonstrate practical data analytics skills by combining SQL querying, Python-based analysis, and Power BI reporting to investigate EV charging infrastructure and operational performance.
+The project transforms raw EV charging station observations into structured analysis and interactive business intelligence reports to support data-driven operational decisions.
 
 ---
 
-**Author:** Tanu Singh  
-**Focus:** Data Analytics | SQL | Python | Power BI
+## 1. Business Problem
+
+As electric vehicle adoption grows, charging network operators need visibility into station utilization, port availability, waiting times, and network-level performance.
+
+This project explores operational questions such as:
+
+- Which charging networks have higher station utilization?
+- Where are charging ports unavailable or out of service?
+- Which stations require operational attention?
+- How does charging utilization vary by hour, day, and month?
+- How do recorded prices differ across pricing types?
+- How does utilization vary across cities and location types?
+- What patterns are observed under different weather, traffic, and event conditions?
+
+The goal is to convert these questions into measurable KPIs, SQL analysis, Python exploration, and Power BI dashboards.
+
+## 2. Project Objectives
+
+- Perform data cleaning and validation.
+- Analyze charging station and network performance.
+- Evaluate port availability and operational conditions.
+- Identify station-level performance patterns.
+- Explore time-based utilization trends.
+- Compare recorded pricing across pricing categories.
+- Examine location and external-factor relationships.
+- Communicate findings through interactive dashboards.
+
+## 3. Technology Stack
+
+| Technology | Application |
+|---|---|
+| SQL Server | Data validation, querying, aggregation, and business analysis |
+| Python | Data cleaning and exploratory analysis |
+| Pandas | Data manipulation and transformation |
+| NumPy | Numerical operations |
+| Matplotlib | Data visualization |
+| Seaborn | Statistical visualization |
+| Power BI | Data modeling, DAX, KPI development, and dashboards |
+
+## 4. Project Architecture
+
+```text
+Raw EV Charging Dataset
+          |
+          v
+    SQL Server
+          |
+          v
+Data Cleaning & Validation
+          |
+          v
+Business-Focused SQL Analysis
+          |
+          v
+      Python
+          |
+          v
+Exploratory Data Analysis
+          |
+          v
+      Power BI
+          |
+          v
+Interactive Dashboards
+          |
+          v
+Business Insights
+```
+
+## 5. Dataset Description
+
+The dataset contains timestamp-based observations of EV charging stations.
+
+**Key data categories:**
+
+| Category | Important Fields |
+|---|---|
+| Station Information | station_id, station_name, network |
+| Geography | city, state, latitude, longitude |
+| Infrastructure | charger_type, power_output_kw |
+| Port Operations | ports_total, ports_available, ports_occupied, ports_out_of_service |
+| Utilization | utilization_rate, station_status |
+| Waiting & Sessions | estimated_wait_time_mins, avg_session_duration_mins |
+| Pricing | current_price, pricing_type |
+| External Conditions | weather_condition, temperature_f, precipitation_mm |
+| Traffic & Events | traffic_congestion_index, local_event |
+| Time Attributes | timestamp, hour_of_day, day_of_week, month, is_weekend, is_peak_hour |
+
+## 6. SQL Analysis
+
+SQL Server was used to investigate data quality and answer business-focused questions.
+
+**Analysis modules:**
+
+| Module | Analytical Focus |
+|---|---|
+| Data Cleaning & Validation | Duplicate checks, missing values, data consistency |
+| Exploratory Analysis | Overall dataset patterns and descriptive statistics |
+| Station Analysis | Station utilization, waiting time, and operational performance |
+| Network Analysis | Network comparisons and performance rankings |
+| Time Analysis | Hourly, daily, and monthly utilization patterns |
+| Location Analysis | City, state, and location-type comparisons |
+| Pricing Analysis | Recorded price distribution and pricing categories |
+
+**SQL concepts applied:
